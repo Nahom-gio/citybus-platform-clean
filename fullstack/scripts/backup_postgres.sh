@@ -1,0 +1,14 @@
+#!/bin/sh
+set -euo pipefail
+TIMESTAMP=$(date +%Y%m%d%H%M%S)
+BACKUP_DIR=${BACKUP_DIR:-/app/backups}
+mkdir -p "$BACKUP_DIR"
+PGHOST=${POSTGRES_HOST:-db}
+PGPORT=${POSTGRES_PORT:-5432}
+PGDATABASE=${POSTGRES_DB:-citybus}
+PGUSER=${POSTGRES_USER:-citybus}
+PGPASSWORD=${POSTGRES_PASSWORD:-citybus}
+export PGPASSWORD
+FILENAME="$BACKUP_DIR/${PGDATABASE}_$TIMESTAMP.sql"
+pg_dump -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" "$PGDATABASE" > "$FILENAME"
+echo "Backup saved to $FILENAME"

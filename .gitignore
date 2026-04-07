@@ -1,0 +1,10 @@
+node_modules/
+.angular/
+fullstack/frontend/node_modules/
+fullstack/frontend/.angular/
+fullstack/backend/target/
+.pytest_cache/
+API_tests/__pycache__/
+unit_tests/__pycache__/
+*.log
+/fullstack/.env
